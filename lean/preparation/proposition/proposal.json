@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let the Rueppel series and the integer sequence \\((a_j)_{j\\ge 0}\\) be defined by\n\\[\nr(x)=\\sum_{k=0}^{\\infty}x^{2^k-1},\\qquad\n\\sum_{j=0}^{\\infty}a_jx^j=1-x+\\frac{x^2}{r(x^2)}.\n\\]",
+      "id": "rueppel-coefficients",
+      "lean_fragment": "  let rueppel : PowerSeries ℤ :=\n    PowerSeries.mk fun m => if ∃ k : ℕ, m = 2 ^ k - 1 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The series are formal over \\(\\mathbb Z\\). Since \\(r(0)=1\\), the reciprocal of \\(r(x^2)\\) is defined in \\(\\mathbb Z[[x]]\\). Compute the determinant over \\(\\mathbb Z\\) and take its least nonnegative residue modulo \\(2\\).",
+      "id": "reciprocal-after-square-substitution",
+      "lean_fragment": "  let reciprocalAtSquare : PowerSeries ℤ :=\n    PowerSeries.subst (PowerSeries.X ^ 2) (PowerSeries.invOfUnit rueppel 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{j=0}^{\\infty}a_jx^j=1-x+\\frac{x^2}{r(x^2)}.",
+      "id": "modified-generating-series",
+      "lean_fragment": "  let series : PowerSeries ℤ := 1 - PowerSeries.X + PowerSeries.X ^ 2 * reciprocalAtSquare",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each \\(n\\in\\mathbb N=\\{0,1,2,\\ldots\\}\\), set\n\\[\nh_n=\\det\\bigl(a_{i+j}\\bigr)_{0\\le i,j\\le n}.\n\\]",
+      "id": "hankel-index-and-determinant",
+      "lean_fragment": "  exact ∀ n : ℕ,\n    (Matrix.of (fun i j : Fin (n + 1) =>\n      PowerSeries.coeff (i.val + j.val) series)).det % 2 =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The series are formal over \\(\\mathbb Z\\). Since \\(r(0)=1\\), the reciprocal of \\(r(x^2)\\) is defined in \\(\\mathbb Z[[x]]\\). Compute the determinant over \\(\\mathbb Z\\) and take its least nonnegative residue modulo \\(2\\).",
+      "id": "integer-reduction-modulo-two",
+      "lean_fragment": "  exact ∀ n : ℕ,\n    (Matrix.of (fun i j : Fin (n + 1) =>\n      PowerSeries.coeff (i.val + j.val) series)).det % 2 =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that, for every \\(n\\in\\mathbb N\\),\n\\[\nh_n\\bmod 2 =\n\\begin{cases}\n0 & \\text{if } n\\bmod 8\\in\\{1,6\\},\\\\\n1 & \\text{otherwise}.\n\\end{cases}\n\\]\nThe repeating block starting at \\(n=0\\) is \\(1,0,1,1,1,1,0,1\\).",
+      "id": "eight-entry-period",
+      "lean_fragment": "  exact ∀ n : ℕ,\n    (Matrix.of (fun i j : Fin (n + 1) =>\n      PowerSeries.coeff (i.val + j.val) series)).det % 2 =\n      if n % 8 = 1 ∨ n % 8 = 6 then 0 else 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-52119a5544d75c942c2f10ac9eb50318f23e6564",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies the integer series, the reciprocal after square substitution, and the determinant whose entries use the sum of the row and column indices. It requires the least nonnegative residue modulo two at every natural index.",
+      "credit": "Paul Barry proposed Conjecture Eleven in his 2021 paper on generalized Rueppel sequences. The preceding conjecture on the same page gives the equivalent formulation for the Catalan series.",
+      "motivation": "The modified Rueppel series leads to a parity question at every Hankel matrix size. Barry’s conjecture predicts an eight entry repeating block whose zero entries occur at residues one and six.",
+      "statement": "Let the Rueppel series and the integer sequence \\((a_j)_{j\\ge 0}\\) be defined by\n\\[\nr(x)=\\sum_{k=0}^{\\infty}x^{2^k-1},\\qquad\n\\sum_{j=0}^{\\infty}a_jx^j=1-x+\\frac{x^2}{r(x^2)}.\n\\]\nFor each \\(n\\in\\mathbb N=\\{0,1,2,\\ldots\\}\\), set\n\\[\nh_n=\\det\\bigl(a_{i+j}\\bigr)_{0\\le i,j\\le n}.\n\\]\nProve that, for every \\(n\\in\\mathbb N\\),\n\\[\nh_n\\bmod 2 =\n\\begin{cases}\n0 & \\text{if } n\\bmod 8\\in\\{1,6\\},\\\\\n1 & \\text{otherwise}.\n\\end{cases}\n\\]\nThe repeating block starting at \\(n=0\\) is \\(1,0,1,1,1,1,0,1\\).",
+      "title": "Barry’s Conjecture Eleven on the parity of a modified Rueppel Hankel transform"
+    },
+    "zh": {
+      "contribution": "形式化陈述给出整数系数级数、平方代换后的倒数及汉克尔矩阵，并要求在每个自然数下标对整数行列式取模二的最小非负余数。矩阵的系数下标是行号与列号之和。",
+      "credit": "Paul Barry 在 2021 年关于广义 Rueppel 序列的论文中提出猜想十一。同页此前的猜想给出了使用 Catalan 级数的等价表述。",
+      "motivation": "修正的 Rueppel 级数给出各个阶数的汉克尔行列式。Barry 猜想这些行列式的奇偶性按八项循环，只有下标除以八余一或六时为偶数。",
+      "statement": "定义 Rueppel 级数及整数数列 \\((a_j)_{j\\ge 0}\\) 如下。\n\\[\nr(x)=\\sum_{k=0}^{\\infty}x^{2^k-1},\\qquad\n\\sum_{j=0}^{\\infty}a_jx^j=1-x+\\frac{x^2}{r(x^2)}.\n\\]\n对每个 \\(n\\in\\mathbb N=\\{0,1,2,\\ldots\\}\\)，令\n\\[\nh_n=\\det\\bigl(a_{i+j}\\bigr)_{0\\le i,j\\le n}.\n\\]\n证明对所有 \\(n\\in\\mathbb N\\) 都有\n\\[\nh_n\\bmod 2 =\n\\begin{cases}\n0 & \\text{if } n\\bmod 8\\in\\{1,6\\},\\\\\n1 & \\text{otherwise}.\n\\end{cases}\n\\]\n从 \\(n=0\\) 开始，循环节为 \\(1,0,1,1,1,1,0,1\\)。",
+      "title": "Barry 关于修正 Rueppel 序列汉克尔行列式奇偶性的猜想十一"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224845-ED3A-BarryConjectureElevenRueppelHankelParity",
+  "review_scope": {
+    "boundary_cases": "The first Hankel matrix has order one with determinant one. The first three coefficients give determinant zero at order two. The printed illustrative integer list gives minus two at this index, which also reduces to zero modulo two.",
+    "correspondence": {
+      "conclusion": "The remainder is zero precisely at index residues one and six modulo eight, and is one at the six remaining residues.",
+      "correspondence": "The coefficient rule, substituted reciprocal, square multiplier, row and column index sum, integer determinant, and remainder are covered by the anchored clauses of the frozen manuscript.",
+      "definitions": "Section One gives the Rueppel coefficients and the zero shift Hankel convention. The frozen text and Lean build the modified series from the reciprocal and square substitution.",
+      "hypotheses": "The relevant series are over the integers. Constant coefficient one supplies invertibility and the square of the indeterminate has zero constant coefficient for the substitution.",
+      "reviewer": "site-review-DYVdeiL137D2gm_mavWpSUfMMlgkB9h52MVvVONHPM8",
+      "scope": "This is Paul Barry’s complete Conjecture Eleven. The preceding Catalan parity conjecture has the same scope because coefficient reduction respects both the inverse of a unit series and the determinant.",
+      "source_statement": "Section Three, page seven of the second arXiv version states that the Hankel transform of the modified Rueppel series yields the displayed eight entry cycle modulo two."
+    },
+    "dependencies": "The frozen proposition uses Mathlib integer power series, substitution, the finite matrix determinant and remainders. Barry’s numbered conjecture and the definitions in Section One specify the complete mathematical target.",
+    "domains": "Natural numbers index coefficients and determinants starting at zero. The entries and determinants are integers and both matrix index sets have size one more than the outer index.",
+    "nonvacuity": "All the series are determined by their coefficients, and the inverse exists in the integer formal series ring. Each natural index defines a matrix with positive order and each residue class occurs.",
+    "preparer": "site-publication-52119a5544d75c942c2f10ac9eb50318f23e6564",
+    "reviewer": "site-review-DYVdeiL137D2gm_mavWpSUfMMlgkB9h52MVvVONHPM8",
+    "source_sha256": "08e231144790f30d3b12d9a4f3c2084f1783beb02bc323c4a3493f6e4a3518f1",
+    "target_digest": "25f2afc36a36872c1f52bbed90aec3d9635fab072c5514d70f99df4d154601c7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Barry"
+    ],
+    "locator": "Section Three, Conjecture Eleven on page seven. Section One on pages one and two gives the definitions.",
+    "path": "README.md",
+    "prior_credit": "Paul Barry proposed Conjecture Eleven in 2021 and gave an equivalent Catalan series formulation in the immediately preceding passage.",
+    "revision": "52119a5544d75c942c2f10ac9eb50318f23e6564",
+    "sha256": "08e231144790f30d3b12d9a4f3c2084f1783beb02bc323c4a3493f6e4a3518f1"
+  },
+  "source_digest": "08e231144790f30d3b12d9a4f3c2084f1783beb02bc323c4a3493f6e4a3518f1",
+  "sources": {
+    "README.md": {
+      "sha256": "08e231144790f30d3b12d9a4f3c2084f1783beb02bc323c4a3493f6e4a3518f1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.RingTheory.PowerSeries.Inverse\nimport Mathlib.RingTheory.PowerSeries.Expand\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let rueppel : PowerSeries ℤ :=\n    PowerSeries.mk fun m => if ∃ k : ℕ, m = 2 ^ k - 1 then 1 else 0\n  let reciprocalAtSquare : PowerSeries ℤ :=\n    PowerSeries.subst (PowerSeries.X ^ 2) (PowerSeries.invOfUnit rueppel 1)\n  let series : PowerSeries ℤ := 1 - PowerSeries.X + PowerSeries.X ^ 2 * reciprocalAtSquare\n  exact ∀ n : ℕ,\n    (Matrix.of (fun i j : Fin (n + 1) =>\n      PowerSeries.coeff (i.val + j.val) series)).det % 2 =\n      if n % 8 = 1 ∨ n % 8 = 6 then 0 else 1\n",
+    "state": "preparing",
+    "target_digest": "25f2afc36a36872c1f52bbed90aec3d9635fab072c5514d70f99df4d154601c7"
+  },
+  "target_id": "proposition"
+}
