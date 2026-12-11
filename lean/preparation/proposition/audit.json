@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Exponent index zero supplies the degree zero term and exponent index one supplies the degree one term. Degree two lies outside the support.",
+      "clause": "rueppel-coefficients",
+      "conclusion": "The coefficient construction selects one at precisely the listed monomials and assigns zero at every remaining degree.",
+      "definitions": "Barry defines the Rueppel series in Section One as the sum of monomials whose exponents are powers of two minus one. The powers are strictly increasing, so each eligible degree contributes one.",
+      "dependencies": "PowerSeries.mk implements the coefficient rule in the integer power series ring. The local classical context supplies a decision for the existence test.",
+      "hypotheses": "The coefficients are integers, and positivity of powers of two makes natural subtraction agree with ordinary subtraction at every exponent.",
+      "nonvacuity": "Every natural degree has a defined coefficient, and the exponent index zero witnesses the coefficient rule at degree zero.",
+      "quantifiers": "For each natural coefficient index, the existential test ranges over every natural exponent index and starts at zero.",
+      "scope_and_credit": "The support is taken from Paul Barry’s definition on page two and agrees with his Catalan parity description on page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Substituting the square leaves the constant coefficient equal to one and sends each positive degree to twice that degree.",
+      "clause": "reciprocal-after-square-substitution",
+      "conclusion": "The substituted integer series and the substituted inverse multiply to one because the substitution preserves multiplication and the unit.",
+      "definitions": "The Lean term first forms the inverse with constant unit one, then substitutes the square of the indeterminate. This gives the reciprocal of the substituted Rueppel series.",
+      "dependencies": "Mathlib provides the normalized unit inverse and power series substitution. The coefficient rule supplies the constant term required for inversion.",
+      "hypotheses": "The exponent index zero gives constant coefficient one. The substituted indeterminate has constant coefficient zero, so the formal substitution is defined.",
+      "nonvacuity": "The constant unit gives an actual inverse in the integer formal power series ring, so each reciprocal coefficient is determined.",
+      "quantifiers": "The reciprocal and substitution define one fixed series used at all natural determinant indices and for every coefficient degree.",
+      "scope_and_credit": "This clause interprets the denominator in Barry’s printed Conjecture Eleven and the frozen assumption that its constant coefficient is one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant, linear and quadratic coefficients are one, minus one and one, respectively.",
+      "clause": "modified-generating-series",
+      "conclusion": "The definition of series has the same signs and places the square of the indeterminate outside the reciprocal as a multiplier.",
+      "definitions": "Barry’s generating function is the unit series minus the indeterminate plus the square of the indeterminate times the reciprocal after square substitution.",
+      "dependencies": "The product by the square shifts all degrees of the substituted reciprocal by two. Its constant coefficient supplies the quadratic term.",
+      "hypotheses": "Integer formal power series support addition, subtraction and multiplication, and the preceding clause supplies the reciprocal factor.",
+      "nonvacuity": "The formula determines an integer coefficient at each natural index, including the first three needed for the determinant of order two.",
+      "quantifiers": "Every natural degree of the modified series supplies one coefficient of the integer input sequence.",
+      "scope_and_credit": "The modified generating function appears in Barry’s numbered Conjecture Eleven on page seven and determines the input for all determinants.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the matrix has order one with entry one. At index one it has order two and both off diagonal entries equal minus one.",
+      "clause": "hankel-index-and-determinant",
+      "conclusion": "The matrix expression gives the zero shift Hankel determinant with the size and indexing convention used in Barry’s Section One.",
+      "definitions": "Each square matrix has order one more than the outer index and its entry is the coefficient whose degree is the sum of the row and column indices.",
+      "dependencies": "The coefficient operation reads the indexed series entry, Fin supplies the finite row and column index types, and Mathlib supplies the integer determinant.",
+      "hypotheses": "The same modified series is used throughout and the matrix entries and determinant are integers.",
+      "nonvacuity": "The matrices have positive order for all natural indices. In particular, the included index zero tests the first coefficient.",
+      "quantifiers": "The proposition quantifies over every natural index. Both matrix indices independently run from zero through that index, inclusive.",
+      "scope_and_credit": "Paul Barry gives the zero based Hankel convention on page two and uses this transform for the modified series in Conjecture Eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The determinant of order one is one, and the determinant of order two is zero from the first three coefficients. Their residues are one and zero.",
+      "clause": "integer-reduction-modulo-two",
+      "conclusion": "The left side is the parity value of the same zero shift determinant, with zero for even values and one for odd values.",
+      "definitions": "The remainder operation on the integer determinant returns its least nonnegative residue for the positive divisor two.",
+      "dependencies": "The matrix entries infer the integer type for the determinant and its remainder. The index residues in the conditional use natural numbers.",
+      "hypotheses": "The determinant is computed in the integer ring. Its value can be negative and its residue is still well defined.",
+      "nonvacuity": "Integer remainder modulo two is defined on every determinant value, including zero and negative integers.",
+      "quantifiers": "For each natural index the integer determinant on the left is reduced once modulo the positive integer two.",
+      "scope_and_credit": "Barry explicitly applies reduction modulo two to the Hankel transform in the numbered conjecture on page seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first residue is zero and yields parity one. Residue seven yields parity one, followed by parity one again at index eight.",
+      "clause": "eight-entry-period",
+      "conclusion": "In order from residue zero through residue seven, the conditional returns one, zero, one, one, one, one, zero, one.",
+      "definitions": "The right side is zero for residues one and six and is one for the six other residues in the complete set of classes modulo eight.",
+      "dependencies": "The concluding equality uses the integer determinant residue from the previous clause and uses natural remainder for the index case split.",
+      "hypotheses": "The series, matrix and residue operations are defined at all natural indices, with the cycle beginning at index zero.",
+      "nonvacuity": "Each of the eight residues is attained by a natural index, so both branches occur and every position of the cycle is specified.",
+      "quantifiers": "The outer universal quantifier ranges over every natural index, and the case split depends on that index modulo eight.",
+      "scope_and_credit": "The complete eight entry pattern is Paul Barry’s Conjecture Eleven. His preceding Catalan conjecture gives the same parity pattern.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d389ed582b7645088e52cc5ae02d5f55270cebdf77fb8c59e2da1df8e8aee7ac",
+  "repository": "lean4human/L4H-20261211-224845-ED3A-BarryConjectureElevenRueppelHankelParity",
+  "reviewer_operation": "site-review-DYVdeiL137D2gm_mavWpSUfMMlgkB9h52MVvVONHPM8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Paul Barry’s 2021 arXiv version two supplies the Rueppel coefficients and zero based transform convention on pages one and two. Page seven states the modified generating function and the complete period modulo two. The six anchored clauses cover the series, the unit reciprocal and substitution, the modified input, the inclusive zero shift matrix, integer reduction, and every index in the periodic conclusion. The adjacent Catalan formulation reduces to the same statement by the coefficient parity identity on page one.",
+  "source_digest": "08e231144790f30d3b12d9a4f3c2084f1783beb02bc323c4a3493f6e4a3518f1",
+  "target_id": "proposition"
+}
