@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-224845-ED3A-BarryConjectureElevenRueppelHankelParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let the Rueppel series and the integer sequence \\((a_j)_{j\\ge 0}\\) be defined by\n\\[\nr(x)=\\sum_{k=0}^{\\infty}x^{2^k-1},\\qquad\n\\sum_{j=0}^{\\infty}a_jx^j=1-x+\\frac{x^2}{r(x^2)}.\n\\]\nFor each \\(n\\in\\mathbb N=\\{0,1,2,\\ldots\\}\\), set\n\\[\nh_n=\\det\\bigl(a_{i+j}\\bigr)_{0\\le i,j\\le n}.\n\\]\nProve that, for every \\(n\\in\\mathbb N\\),\n\\[\nh_n\\bmod 2 =\n\\begin{cases}\n0 & \\text{if } n\\bmod 8\\in\\{1,6\\},\\\\\n1 & \\text{otherwise}.\n\\end{cases}\n\\]\nThe repeating block starting at \\(n=0\\) is \\(1,0,1,1,1,1,0,1\\).",
+          "title": "Barry’s Conjecture Eleven on the parity of a modified Rueppel Hankel transform",
+          "value": "This conjecture gives the parity at every size of the Hankel determinant sequence formed from the modified Rueppel generating function and specifies its repeating block."
+        },
+        "zh": {
+          "statement": "定义 Rueppel 级数及整数数列 \\((a_j)_{j\\ge 0}\\) 如下。\n\\[\nr(x)=\\sum_{k=0}^{\\infty}x^{2^k-1},\\qquad\n\\sum_{j=0}^{\\infty}a_jx^j=1-x+\\frac{x^2}{r(x^2)}.\n\\]\n对每个 \\(n\\in\\mathbb N=\\{0,1,2,\\ldots\\}\\)，令\n\\[\nh_n=\\det\\bigl(a_{i+j}\\bigr)_{0\\le i,j\\le n}.\n\\]\n证明对所有 \\(n\\in\\mathbb N\\) 都有\n\\[\nh_n\\bmod 2 =\n\\begin{cases}\n0 & \\text{if } n\\bmod 8\\in\\{1,6\\},\\\\\n1 & \\text{otherwise}.\n\\end{cases}\n\\]\n从 \\(n=0\\) 开始，循环节为 \\(1,0,1,1,1,1,0,1\\)。",
+          "title": "Barry 关于修正 Rueppel 序列汉克尔行列式奇偶性的猜想十一",
+          "value": "该猜想确定了由修正 Rueppel 生成函数得到的汉克尔行列式在每个阶数的奇偶性，并给出循环节。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Barry"
+        ],
+        "locator": "Section Three, Conjecture Eleven on page seven. Section One on pages one and two gives the definitions.",
+        "path": "README.md",
+        "prior_credit": "Paul Barry proposed Conjecture Eleven in 2021 and gave an equivalent Catalan series formulation in the immediately preceding passage.",
+        "revision": "52119a5544d75c942c2f10ac9eb50318f23e6564",
+        "sha256": "08e231144790f30d3b12d9a4f3c2084f1783beb02bc323c4a3493f6e4a3518f1"
+      },
+      "state": "preparing",
+      "target_digest": "25f2afc36a36872c1f52bbed90aec3d9635fab072c5514d70f99df4d154601c7"
+    }
+  }
 }
